@@ -7,8 +7,8 @@
 <p align="center">
   <b>Una pizarra digital para aprender, hecha para personas y agentes de IA.</b><br>
   Ecuaciones, gráficas, dibujos de física y circuitos, y clases que un agente escribe<br>
-  delante de ti, paso a paso. Nativa, ligera y sin conexión, con Rust + GPUI.<br>
-  <b>Simplemente pesa ~6.8 MB.</b>
+  delante de ti, paso a paso. Nativa y ligera, con Rust + GPUI.<br>
+  <b>~6.8 MB</b>
 </p>
 
 <p align="center">
@@ -57,7 +57,7 @@ interrumpirlo, corregirlo o seguir tú: los dos escriben en el mismo sitio.
 **✏️ Sin saber LaTeX.** Las ecuaciones y las funciones se escriben como en una calculadora, con
 botones, y se ven dibujadas mientras se escriben.
 
-**⚡ Nativa y tuya.** Sin navegador, sin cuenta y sin Internet. Cada pizarra es un archivo de texto en
+**⚡ Nativa y tuya.** Sin navegador y sin cuenta. Cada pizarra es un archivo de texto en
 `Documentos/Pizarra`, y se guarda sola.
 
 ## Con agentes de IA
