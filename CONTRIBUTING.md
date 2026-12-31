@@ -63,5 +63,5 @@ git tag -a v1.0.0 -m "Pizarra 1.0.0"
 git push origin v1.0.0
 ```
 
-Con la versión ya publicada, se actualizan los enlaces y los pesos de la tabla de descargas del
+Con la versión ya publicada, se actualizan los enlaces y los pesos (los que muestra GitHub) de la tabla de descargas del
 [README](README.md).
