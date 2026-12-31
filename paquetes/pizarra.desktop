@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Pizarra
+Comment=Pizarra para aprender, con ecuaciones y gráficas
+Comment[en]=Whiteboard for learning, with equations and plots
+Exec=pizarra %f
+Icon=pizarra
+Terminal=false
+Categories=Education;Math;

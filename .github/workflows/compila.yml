@@ -1,0 +1,122 @@
+name: Compila
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compila:
+    name: ${{ matrix.para }}
+    runs-on: ${{ matrix.en }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { para: linux-x64, en: ubuntu-22.04 } # la más antigua: lo compilado vale en las demás
+          - { para: windows-x64, en: windows-2022 }
+          - { para: macos-arm64, en: macos-15 }
+          - { para: macos-x64, en: macos-15-intel }
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Bibliotecas de escritorio
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libxkbcommon-x11-dev libx11-xcb-dev libfontconfig1-dev libfreetype6-dev \
+            fonts-dejavu-core mesa-vulkan-drivers libgl1-mesa-dri libegl1 xvfb
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-on-failure: true
+
+      - name: Pruebas
+        run: cargo test --release --locked -p nucleo -p pizarra
+
+      - name: Compila
+        run: cargo build --release --locked -p pizarra ${{ runner.os == 'Windows' && '-p consola' || '' }}
+
+      - name: Un agente da una clase
+        run: |
+          case "$RUNNER_OS" in
+            Linux) xvfb-run -a -s "-screen 0 1366x768x24" herramientas/humo.sh target/release/pizarra capturas ;;
+            Windows) herramientas/humo.sh target/release/pizarra.exe capturas ;;
+            macOS) herramientas/humo.sh target/release/pizarra capturas ;;
+          esac
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: capturas-${{ matrix.para }}
+          path: capturas/*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Empaqueta (Linux y macOS)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p salida
+          if [ "$RUNNER_OS" = Linux ]; then paquetes/linux.sh salida; else paquetes/macos.sh salida; fi
+
+      - name: Empaqueta (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DVersion=$version" "/O$PWD\salida" paquetes\windows.iss
+          if ($LASTEXITCODE -ne 0) { throw 'no se pudo hacer el instalador' }
+
+      # Se instala como lo haría una persona, se usa la orden y se quita.
+      - name: Prueba el instalador (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $app = "$env:LOCALAPPDATA\Programs\Pizarra"
+          Start-Process -Wait "salida\pizarra-windows-x64.exe" '/VERYSILENT', '/SUPPRESSMSGBOXES', '/TASKS=agentes,orden'
+          if ([Environment]::GetEnvironmentVariable('Path', 'User') -notlike "*$app\bin*") { throw 'la orden no está en el PATH' }
+          $guia = & "$app\bin\pizarra.exe" --guia
+          if ("$guia" -notlike '*Enseñar con Pizarra*' -and "$guia" -notlike '*Dar una clase*') { throw "la orden no contesta: $guia" }
+          Start-Process -Wait "$app\unins000.exe" '/VERYSILENT', '/SUPPRESSMSGBOXES'
+          if ([Environment]::GetEnvironmentVariable('Path', 'User') -like "*$app\bin*") { throw 'la orden sigue en el PATH' }
+          if (Test-Path "$app\Pizarra.exe") { throw 'el programa sigue ahí' }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pizarra-${{ matrix.para }}
+          path: salida/*
+          if-no-files-found: error
+          retention-days: 14
+
+  # Con una etiqueta «v0.1.0» se publican los cuatro para descargar.
+  publica:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: compila
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: pizarra-*
+          merge-multiple: true
+          path: salida
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" salida/* --repo "$GITHUB_REPOSITORY" --title "Pizarra $GITHUB_REF_NAME" --generate-notes

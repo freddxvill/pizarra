@@ -1,0 +1,232 @@
+<p align="center">
+  <img src="paquetes/icono.png" width="104" alt="Icono de Pizarra: una curva y su tangente">
+</p>
+
+<h1 align="center">Pizarra</h1>
+
+<p align="center">
+  <b>Una pizarra digital para aprender, hecha para personas y agentes de IA.</b><br>
+  Ecuaciones, gráficas, dibujos de física y circuitos, y clases que un agente escribe<br>
+  delante de ti, paso a paso. Nativa, ligera y sin conexión, con Rust + GPUI.
+</p>
+
+<p align="center">
+  <a href="https://github.com/freddxvill/pizarra/actions/workflows/compila.yml"><img src="https://github.com/freddxvill/pizarra/actions/workflows/compila.yml/badge.svg?branch=main" alt="Estado de la compilación"></a>
+  <img src="https://img.shields.io/badge/sistemas-Linux%20%7C%20Windows%20%7C%20macOS-1971c2" alt="Linux, Windows y macOS">
+  <img src="https://img.shields.io/badge/hecha%20con-Rust%20%2B%20GPUI-e8590c?logo=rust" alt="Hecha con Rust y GPUI">
+  <img src="https://img.shields.io/badge/agentes-MCP-5f3dc4" alt="Agentes por MCP">
+  <img src="https://img.shields.io/badge/estado-beta-e03131" alt="Beta">
+</p>
+
+<p align="center">
+  <a href="#descargar"><b>Descargar</b></a> ·
+  <a href="#con-agentes-de-ia">Con agentes de IA</a> ·
+  <a href="#ecuaciones-y-funciones-sin-latex">Sin LaTeX</a> ·
+  <a href="#atajos">Atajos</a> ·
+  <a href="CONTRIBUTING.md">Colaborar</a>
+</p>
+
+<p align="center">
+  <img src="docs/portada.webp" width="100%" alt="Pizarra con una clase sobre el circuito RLC: el dibujo del circuito, la ley de Kirchhoff, la ecuación diferencial y la función de transferencia.">
+</p>
+
+## Por qué Pizarra
+
+**🧑‍🏫 Como una clase de verdad.** Se escribe hacia abajo y, cuando se llena, se sigue en la
+pizarra de al lado. Hay sitio para todas las que hagan falta, y con la casa se vuelve al principio.
+
+**🤖 Un agente puede dar la clase.** Pídele a Claude Code, Codex u OpenCode «explícame la derivada
+en la pizarra» y la escribirá delante de ti: textos, ecuaciones, dibujos y gráficas. Puedes
+interrumpirlo, corregirlo o seguir tú: los dos escribís en el mismo sitio.
+
+**✏️ Sin saber LaTeX.** Las ecuaciones y las funciones se escriben como en una calculadora, con
+botones, y se ven dibujadas mientras se escriben.
+
+**⚡ Nativa y tuya.** Sin navegador, sin cuenta y sin Internet. Cada pizarra es un archivo de texto en
+`Documentos/Pizarra`, y se guarda sola.
+
+## Con agentes de IA
+
+<p align="center">
+  <img src="docs/agente.webp" width="100%" alt="Clase escrita por un agente: un sistema de masa, resorte y amortiguador, su ecuación diferencial y su función de transferencia.">
+</p>
+
+Al instalar Pizarra, **Claude Code**, **Codex** y **OpenCode** quedan conectados si están en el equipo.
+Abre una sesión nueva del agente y pídele una clase; si Pizarra está cerrada, la abre él. El botón
+**Agentes** dice cuáles hay y conecta los que falten.
+
+El agente no calcula posiciones: la pizarra coloca cada paso, hace sitio si se intercala algo y le avisa
+si algo se tapa. Sabe dibujar piezas de mecánica y de circuitos (resortes, amortiguadores, resistencias,
+bobinas…) y la respuesta de un sistema a partir de su función de transferencia.
+
+<details>
+<summary><b>Conectar a mano, u otros agentes</b></summary>
+
+<br>
+
+`pizarra --conecta` registra la pizarra en los tres, y `pizarra --desconecta` la quita. Cada agente se
+apunta el servidor con su propia orden; Pizarra no escribe en su configuración. Lo mismo, a mano:
+
+```sh
+claude mcp add --scope user pizarra -- /ruta/a/pizarra --mcp
+codex mcp add pizarra -- /ruta/a/pizarra --mcp
+opencode mcp add --global pizarra -- /ruta/a/pizarra --mcp
+```
+
+Para cualquier otro agente con [MCP](https://modelcontextprotocol.io), el servidor es `pizarra --mcp`,
+por la entrada y la salida estándar. También funciona desde otro equipo, por SSH:
+
+```sh
+claude mcp add --scope user pizarra -- ssh mi-equipo /ruta/a/pizarra --mcp
+```
+
+Herramientas: `guia`, `leer`, `escribe`, `cambia`, `mueve`, `borra`, `ordena`, `mira`, `captura`,
+`exporta`, `deshace`, `nueva` y `abre`. Lo que lee el agente para saber dar una clase está en
+[guia.md](crates/app/src/guia.md).
+
+Sin MCP, `pizarra --orden JSON` manda una petición a la ventana abierta y escribe la respuesta; con `-`
+las lee de la entrada, una por línea. Así se escriben las dos clases de ejemplo:
+
+```sh
+pizarra --orden '{"orden":"leer"}'
+pizarra --orden - < herramientas/clases/rlc.jsonl
+```
+
+La ventana y el agente hablan por un socket local que solo puede abrir el mismo usuario.
+
+</details>
+
+## Ecuaciones y funciones sin LaTeX
+
+<p align="center">
+  <img src="docs/escribir.webp" width="100%" alt="A la izquierda, la fórmula cuadrática escrita como en una calculadora; a la derecha, la respuesta al escalón de un sistema de segundo orden.">
+</p>
+
+Escribe `(x+1)/(x-2)` y sale una fracción. Los botones ponen la plantilla con casillas (□) y **Tab** pasa
+a la siguiente. Para las gráficas hay una calculadora con cifras, funciones, sistemas y ejemplos
+completos para cambiarles los números. Lo que lleve `\` se toma como LaTeX.
+
+<details>
+<summary><b>Todo lo que se puede escribir</b></summary>
+
+<br>
+
+| Se escribe | Es |
+|---|---|
+| `(x+1)/(x-2)` | una fracción, sin los paréntesis |
+| `x^2`, `x_1`, `e^(-t)`, `x_(n+1)` | exponentes y subíndices |
+| `raiz(3x)`, `raiz(x, 3)` | raíz cuadrada y cúbica |
+| `integral(0, 1, x^2, x)` | integral de 0 a 1 de x² dx |
+| `suma(n=1, inf, 1/n^2)` | sumatoria con sus límites |
+| `limite(x, 0, sen(x)/x)` | límite cuando x tiende a 0 |
+| `dy/dx`, `parcial(u, t)`, `x''` | derivadas |
+| `punto(x)`, `puntos(x)`, `vec(F)` | x con uno o dos puntos, vector |
+| `matriz(a, b; c, d)`, `[a, b; c, d]` | matriz con paréntesis o corchetes |
+| `casos(x, x>=0; -x, x<0)` | función a trozos |
+| `pasos(2x+3 = 7; x = 2)` | pasos alineados por el = |
+| `alfa`, `omega`, `Delta`, `inf`, `<=`, `->`, `+-` | α, ω, Δ, ∞, ≤, →, ± |
+| `"velocidad media"` | palabras |
+
+En una gráfica también valen `2x`, `xsen(x)`, `sen²(x)`, `|x|`, `√x` y `0,5x`; varias funciones se
+separan con `;`. Como en una calculadora, `1/2x` es (1/2)·x.
+
+**Respuesta de un sistema.** Una función puede ser `escalon(G)`, `impulso(G)` o `rampa(G)`, con la
+función de transferencia en s: `y(t) = escalon(1/(s^2 + 0.5s + 1))`. Los ejes se ajustan solos.
+
+</details>
+
+## Y además
+
+<p align="center">
+  <img src="docs/oscuro.webp" width="100%" alt="La clase del circuito RLC en modo oscuro.">
+</p>
+
+- **Modo oscuro**, con la luna o la tecla D. La pizarra se guarda igual: solo cambia cómo se ve.
+- **Dibujo a mano**, líneas, flechas, figuras y texto, con agrupar y hasta 500 pasos para deshacer.
+- **Gráficas en su cuadro**, que se mueven, se estiran y tienen su propio zoom.
+- **Ordenar** en vertical, en horizontal o por pizarras, todo o solo lo seleccionado.
+- **Compartir** como imagen PNG, por el portapapeles o como copia editable. Nunca pisa un archivo.
+
+## Descargar
+
+Los instaladores están en [**Releases**](https://github.com/freddxvill/pizarra/releases/latest). Se instala
+solo para tu usuario, sin permisos de administrador, y deja puesta la orden `pizarra`.
+
+| Sistema | Archivo | Cómo |
+|---|---|---|
+| **Windows** 10 o posterior | `pizarra-windows-x64.exe` | Ejecutar el instalador |
+| **macOS** 13 o posterior, Apple Silicon | `pizarra-macos-arm64.dmg` | Llevar Pizarra a Aplicaciones |
+| **macOS** 13 o posterior, Intel | `pizarra-macos-x86_64.dmg` | Llevar Pizarra a Aplicaciones |
+| **Linux** x86-64, X11 o XWayland | `pizarra-linux-x86_64.tar.gz` | Descomprimir y `./instala.sh` |
+
+> [!NOTE]
+> Los programas aún no llevan la firma de pago de Microsoft y Apple, y el sistema avisa la primera vez.
+> En **Windows**: *Más información › Ejecutar de todas formas*. En **macOS**: *Ajustes › Privacidad y
+> seguridad › Abrir igualmente*. En macOS, los agentes y la orden se conectan con el botón **Agentes**.
+
+Desinstalar no toca tus pizarras. En Linux es `./instala.sh --quita`.
+
+## Atajos
+
+<details>
+<summary><b>Teclas y ratón</b></summary>
+
+<br>
+
+| Tecla | Herramienta | Tecla | Herramienta |
+|---|---|---|---|
+| V | Mover y seleccionar | O | Elipse |
+| P | Lápiz | T | Texto |
+| L | Línea | E | Ecuación |
+| A | Flecha | F | Función |
+| R | Rectángulo | B | Borrador |
+
+- **M** oculta o muestra el menú de herramientas, y **D** cambia el modo oscuro.
+- Rueda: zoom, del 10 % al 1000 %. **Inicio** o **Ctrl+0**: vista inicial.
+- Arrastrar en vacío, o con el botón central o derecho: desplazar. Flechas: pizarra de al lado.
+- Doble clic: editar una ecuación, un texto o una gráfica. **Enter** termina y **Mayús+Enter** sigue abajo.
+- **Mayús** al dibujar: cuadrado, círculo o ángulos de 15°. **Mayús+clic**: añadir a la selección.
+- **Ctrl+Z** deshacer · **Ctrl+Y** rehacer · **Ctrl+A** todo · **Supr** borrar.
+- **Ctrl+G** agrupar · **Ctrl+Mayús+G** soltar.
+- **Ctrl+N** nueva · **Ctrl+O** abrir · **Ctrl+S** guardar.
+- En una gráfica seleccionada: las esquinas la estiran, la rueda acerca sus ejes y el botón derecho los
+  desplaza.
+
+En macOS, **Cmd** hace de Ctrl.
+
+</details>
+
+## Compilar
+
+Con [Rust](https://rustup.rs):
+
+```sh
+cargo build --release -p pizarra
+```
+
+En Linux bastan las bibliotecas de cualquier escritorio X11; en Windows hacen falta las herramientas de
+C++ de Visual Studio, y en macOS las de Xcode.
+
+GitHub compila, prueba y empaqueta los tres sistemas en cada cambio. Si quieres ayudar, empieza por
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Hoja de ruta
+
+- [x] Ecuaciones, gráficas, dibujo, modo oscuro y compartir
+- [x] Clases dadas por agentes, por MCP
+- [x] Instaladores para Linux, Windows y macOS
+- [ ] PDF con una página por pizarra
+- [ ] Gráficas interactivas: deslizadores, tangentes y áreas
+- [ ] Lecciones, ejercicios y simulaciones
+
+## Créditos
+
+Pizarra se apoya en [GPUI](https://www.gpui.rs), la interfaz de Zed; [RaTeX](https://crates.io/crates/ratex-layout),
+para las ecuaciones, con las letras de [KaTeX](https://katex.org); y [resvg](https://github.com/linebender/resvg),
+para las imágenes. Este proyecto tomó ideas de [Quiet](https://github.com/s1dashu/quiet-md) y de
+[Excalidraw](https://excalidraw.com).
+
+<p align="center">
+  <br>
+  Creada por <a href="https://github.com/freddxvill">@freddxvill</a> y desarrollada con <a href="https://claude.com/claude-code">Claude</a>, de Anthropic.
+</p>

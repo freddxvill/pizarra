@@ -1,0 +1,7 @@
+[env]
+# fontconfig se carga al ejecutar, así compilar no necesita libfontconfig-dev.
+RUST_FONTCONFIG_DLOPEN = "1"
+
+[target.x86_64-pc-windows-msvc]
+# El programa lleva dentro la biblioteca de C: funciona en cualquier Windows.
+rustflags = ["-C", "target-feature=+crt-static"]

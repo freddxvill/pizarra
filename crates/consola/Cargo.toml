@@ -1,0 +1,8 @@
+[package]
+name = "consola"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "pizarra-consola"
+path = "src/main.rs"

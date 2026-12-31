@@ -1,0 +1,12 @@
+[package]
+name = "nucleo"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ratex-parser = "=0.1.16"
+ratex-layout = "=0.1.16"
+ratex-types = "=0.1.16"
+serde = { version = "1", features = ["derive"] }
+# `float_roundtrip`: leer un número devuelve exactamente el que se guardó.
+serde_json = { version = "1", features = ["float_roundtrip"] }

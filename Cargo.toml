@@ -1,0 +1,22 @@
+[workspace]
+resolver = "3"
+members = ["crates/nucleo", "crates/app", "crates/consola"]
+# Sin argumentos, cargo solo compila el núcleo: no necesita librerías gráficas.
+default-members = ["crates/nucleo"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+# Equipo modesto: dependencias optimizadas y poca información de depuración.
+[profile.dev]
+debug = "line-tables-only"
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# Sin LTO: en este equipo tardaría demasiado. Las versiones para publicar
+# se compilarán en GitHub Actions.
+[profile.release]
+debug = false
+codegen-units = 16

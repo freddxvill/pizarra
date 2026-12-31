@@ -1,0 +1,7 @@
+# Los mismos finales de línea en los tres sistemas: los guiones y las pruebas
+# los necesitan así también en Windows.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.ico binary
+*.icns binary

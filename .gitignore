@@ -1,0 +1,22 @@
+# Lo que se compila y lo que se empaqueta
+/target/
+/salida/
+/capturas/
+
+# Pizarras de cada uno: las clases de ejemplo están en herramientas/clases
+*.pizarra
+.ajustes.json
+
+# Editores y sistemas
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claves y ajustes personales
+.env
+.env.*
+.claude/
