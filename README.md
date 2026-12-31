@@ -37,7 +37,7 @@ pizarra de al lado. Hay sitio para todas las que hagan falta, y con la casa se v
 
 **🤖 Un agente puede dar la clase.** Pídele a Claude Code, Codex u OpenCode «explícame la derivada
 en la pizarra» y la escribirá delante de ti: textos, ecuaciones, dibujos y gráficas. Puedes
-interrumpirlo, corregirlo o seguir tú: los dos escribís en el mismo sitio.
+interrumpirlo, corregirlo o seguir tú: los dos escriben en el mismo sitio.
 
 **✏️ Sin saber LaTeX.** Las ecuaciones y las funciones se escriben como en una calculadora, con
 botones, y se ven dibujadas mientras se escriben.

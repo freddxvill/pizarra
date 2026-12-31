@@ -118,7 +118,7 @@ impl Lienzo for Imagen<'_> {
         }
         let (c, a) = color(tinta);
         let (x, y) = (f32::from(base.x), f32::from(base.y));
-        let _ = write!(self.svg, r#"<text x="{x:.2}" y="{y:.2}" font-family="{}" font-size="{tam:.2}" fill="{c}" fill-opacity="{a:.3}" xml:space="preserve">"#, limpia(&self.familia));
+        let _ = write!(self.svg, r#"<text x="{x:.2}" y="{y:.2}" font-family="'{}', sans-serif" font-size="{tam:.2}" fill="{c}" fill-opacity="{a:.3}" xml:space="preserve">"#, limpia(&self.familia));
         self.svg.push_str(&limpia(texto));
         self.svg.push_str("</text>");
     }
@@ -201,12 +201,21 @@ impl Encargo {
     }
 }
 
+/// La letra de las ventanas en macOS, en Windows y, si no están, otras claras.
+const DEL_SISTEMA: [&str; 7] = [".SF NS", "System Font", "Segoe UI", "Helvetica Neue", "DejaVu Sans", "Noto Sans", "Arial"];
+
 /// Las letras instaladas. Leerlas tarda un poco: se hace una vez.
 fn letras() -> Arc<fontdb::Database> {
     static L: OnceLock<Arc<fontdb::Database>> = OnceLock::new();
     L.get_or_init(|| {
         let mut d = fontdb::Database::new();
         d.load_system_fonts();
+        // En Windows y macOS, la ventana solo sabe el alias de la suya, que no
+        // es el nombre de ninguna: ahí el texto sale con la de «sans-serif».
+        let esta = |f: &&str| d.faces().any(|c| c.families.iter().any(|(n, _)| n == f));
+        if let Some(f) = DEL_SISTEMA.iter().copied().find(esta) {
+            d.set_sans_serif_family(f);
+        }
         d.into()
     })
     .clone()
@@ -268,6 +277,29 @@ mod pruebas {
             ve("trazo", 0xe03131, &|z, c| pinta::trazo(&[(10.0, 10.0), (200.0, 90.0)], en(0.0, 0.0), 4.0, c, z));
             ve("caja", 0x2f9e44, &|z, c| z.caja(Bounds { origin: en(5.0, 5.0), size: size(px(50.0), px(30.0)) }, 6.0, c, None));
         }
+    }
+
+    #[test]
+    fn el_texto_sale_con_la_letra_de_la_ventana() {
+        let d = letras();
+        let hay: Vec<_> = d.faces().flat_map(|c| c.families.iter().map(|(n, _)| n.as_str())).filter(|n| n.starts_with(['.', 'S'])).collect();
+        let usa = d.family_name(&fontdb::Family::SansSerif);
+        let espera: &[&str] = if cfg!(windows) {
+            &["Segoe UI"]
+        } else if cfg!(target_os = "macos") {
+            &[".SF NS", "System Font"]
+        } else {
+            &DEL_SISTEMA
+        };
+        assert!(espera.contains(&usa), "usa «{usa}»; hay {hay:?}");
+        // El alias de la ventana da lo mismo que el nombre de verdad, y no es
+        // la letra con remates que se pone cuando no se encuentra ninguna.
+        let con = |familia: &str| {
+            let mut z = Imagen::new(400.0, 60.0, tema::rgb(0xf9f9f6).into(), familia.into(), &|_| 1.0);
+            pinta::texto("Ley de voltajes", 30.0, en(10.0, 10.0), gpui::black(), &mut z);
+            Que::Imagen { svg: z.termina(), ancho: 400.0, alto: 60.0, nitidez: 1.0 }.png().unwrap().datos
+        };
+        assert!(con(pinta::LETRA) == con(usa));
     }
 
     #[test]

@@ -43,7 +43,10 @@ r=$("$B" --orden - < herramientas/clases/rlc.jsonl 2>&1)
 mira "da la clase del RLC" '"ok":true' "$r"
 mira "sin errores" 'ninguno' "$(printf '%s\n' "$r" | grep -F '"ok":false' || echo ninguno)"
 "$B" --orden '{"orden":"mira"}' > /dev/null 2>&1
-mira "captura lo que se ve" '"ok":true' "$("$B" --orden "{\"orden\":\"captura\",\"ruta\":\"$(nativa "$S")/humo-ventana.png\"}" 2>&1)"
+# Aparte: el sh de macOS, muy antiguo, rompe las comillas dentro de "$(...)".
+pide=$(printf '{"orden":"captura","ruta":"%s/humo-ventana.png"}' "$(nativa "$S")")
+r=$("$B" --orden "$pide" 2>&1)
+mira "captura lo que se ve" '"ok":true' "$r"
 mira "exporta la clase" '"ok":true' "$("$B" --orden '{"orden":"exporta"}' 2>&1)"
 cp "$C"/Compartido/*.png "$S/humo-clase.png"
 sleep 2
