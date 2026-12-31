@@ -22,6 +22,8 @@ en algo que no encaja.
    instaladores en Linux, Windows y macOS. Los tres tienen que salir bien; los instaladores quedan en la
    ejecución, para probar tu cambio sin compilar.
 
+Al proponer un cambio, aceptas que se publique con la [licencia MIT](LICENSE) del proyecto.
+
 ## Cómo está hecho
 
 | Carpeta | Qué hay |

@@ -7,6 +7,7 @@ default-members = ["crates/nucleo"]
 [workspace.package]
 version = "1.0.0"
 edition = "2024"
+license = "MIT"
 
 # Equipo modesto: dependencias optimizadas y poca información de depuración.
 [profile.dev]

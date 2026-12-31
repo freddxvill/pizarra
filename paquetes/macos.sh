@@ -26,6 +26,7 @@ cat > "$app/Info.plist" <<FIN
 </dict></plist>
 FIN
 plutil -lint "$app/Info.plist"
+python3 paquetes/licencias.py "$app/Resources"
 # Firma local: sin ella los Mac con Apple Silicon no abren nada. No es la de un
 # desarrollador registrado, así que la primera vez hay que permitirla en Ajustes.
 codesign --force --sign - "$d/Pizarra.app"

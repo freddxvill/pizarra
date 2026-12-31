@@ -46,6 +46,8 @@ Name: "escritorio"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 Source: "..\target\release\pizarra.exe"; DestDir: "{app}"; DestName: "Pizarra.exe"; Flags: ignoreversion
 ; La orden va en otra carpeta: es la única que se añade al PATH.
 Source: "..\target\release\pizarra-consola.exe"; DestDir: "{app}\bin"; DestName: "pizarra.exe"; Flags: ignoreversion
+; Los deja aquí paquetes\licencias.py, antes de hacer el instalador.
+Source: "..\target\licencias\*"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{userprograms}\Pizarra"; Filename: "{app}\Pizarra.exe"

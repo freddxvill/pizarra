@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/hecha%20con-Rust%20%2B%20GPUI-e8590c?logo=rust" alt="Hecha con Rust y GPUI">
   <img src="https://img.shields.io/badge/agentes-MCP-5f3dc4" alt="Agentes por MCP">
   <a href="https://github.com/freddxvill/pizarra/releases/latest"><img src="https://img.shields.io/github/v/release/freddxvill/pizarra?label=versi%C3%B3n&color=2f9e44" alt="Última versión"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-495057" alt="Licencia MIT"></a>
 </p>
 
 <p align="center">
@@ -226,6 +227,11 @@ Pizarra se apoya en [GPUI](https://www.gpui.rs), la interfaz de Zed; [RaTeX](htt
 para las ecuaciones, con las letras de [KaTeX](https://katex.org); y [resvg](https://github.com/linebender/resvg),
 para las imágenes. Este proyecto tomó ideas de [Quiet](https://github.com/s1dashu/quiet-md) y de
 [Excalidraw](https://excalidraw.com).
+
+## Licencia
+
+[MIT](LICENSE): puedes usarla, cambiarla y compartirla, también en un producto de pago, si conservas el aviso
+de autoría. Cada instalador lleva las licencias de los componentes que incluye.
 
 <p align="center">
   <br>

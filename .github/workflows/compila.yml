@@ -85,6 +85,8 @@ jobs:
         shell: pwsh
         run: |
           $version = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          python paquetes\licencias.py target\licencias
+          if ($LASTEXITCODE -ne 0) { throw 'no se pudieron reunir las licencias' }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DVersion=$version" "/O$PWD\salida" paquetes\windows.iss
           if ($LASTEXITCODE -ne 0) { throw 'no se pudo hacer el instalador' }
 
@@ -99,6 +101,7 @@ jobs:
           if ([Environment]::GetEnvironmentVariable('Path', 'User') -notlike "*$app\bin*") { throw 'la orden no está en el PATH' }
           $guia = & "$app\bin\pizarra.exe" --guia
           if ("$guia" -notlike '*Enseñar con Pizarra*' -and "$guia" -notlike '*Dar una clase*') { throw "la orden no contesta: $guia" }
+          foreach ($f in 'LICENSE', 'LICENCIAS-DE-TERCEROS.txt') { if (-not (Test-Path "$app\$f")) { throw "falta $f" } }
           Start-Process -Wait "$app\unins000.exe" '/VERYSILENT', '/SUPPRESSMSGBOXES'
           if ([Environment]::GetEnvironmentVariable('Path', 'User') -like "*$app\bin*") { throw 'la orden sigue en el PATH' }
           if (Test-Path "$app\Pizarra.exe") { throw 'el programa sigue ahí' }
