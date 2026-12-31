@@ -47,18 +47,20 @@
 
 ## Por qué Pizarra
 
-**🧑‍🏫 Como una clase de verdad.** Se escribe hacia abajo y, cuando se llena, se sigue en la
-pizarra de al lado. Hay sitio para todas las que hagan falta, y con la casa se vuelve al principio.
+**Para que maestros y estudiantes tengan su copiloto en la pizarra.** Un agente de IA que dibuja, escribe
+y explica en el mismo sitio donde se da o se estudia la clase.
 
-**🤖 Un agente puede dar la clase.** Pídele a Claude Code, Codex u OpenCode «explícame la derivada
-en la pizarra» y la escribirá delante de ti: textos, ecuaciones, dibujos y gráficas. Puedes
-interrumpirlo, corregirlo o seguir tú: los dos escriben en el mismo sitio.
+**🧑‍🏫 Para maestros.** Dibujar a mano un circuito, un sistema mecánico o una gráfica lleva tiempo, y es
+difícil que salga preciso. Pídeselo al agente: «dibuja un RLC en serie y su respuesta al escalón». Lo hace
+en la pizarra mientras tú sigues explicando. La clase la llevas tú; él es tu copiloto.
 
-**✏️ Sin saber LaTeX.** Las ecuaciones y las funciones se escriben como en una calculadora, con
-botones, y se ven dibujadas mientras se escriben.
+**🎓 Para estudiantes.** Muchas explicaciones se quedan incompletas: falta un paso, un dibujo o el porqué.
+Pregúntale «¿de dónde sale esta ecuación?» y amplía la explicación junto a lo que ya tienes, con los
+pasos, el dibujo o la gráfica que faltaban.
 
-**⚡ Nativa y tuya.** Sin navegador y sin cuenta. Cada pizarra es un archivo de texto en
-`Documentos/Pizarra`, y se guarda sola.
+**🤝 Los dos en la misma pizarra.** Puedes interrumpir al agente, corregir lo que hizo o seguir a mano. Las
+ecuaciones se escriben como en una calculadora, sin saber LaTeX, y cada clase se guarda sola en tu equipo,
+en `Documentos/Pizarra`.
 
 ## Con agentes de IA
 
