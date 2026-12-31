@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="#descargar"><b>Descargar</b></a> ·
+  <a href="#instalar"><b>Instalar</b></a> ·
   <a href="#con-agentes-de-ia">Con agentes de IA</a> ·
   <a href="#ecuaciones-y-funciones-sin-latex">Sin LaTeX</a> ·
   <a href="#atajos">Atajos</a> ·
@@ -30,6 +30,19 @@
 <p align="center">
   <img src="docs/portada.webp" width="100%" alt="Pizarra con una clase sobre el circuito RLC: el dibujo del circuito, la ley de Kirchhoff, la ecuación diferencial y la función de transferencia.">
 </p>
+
+<div align="center">
+
+| Sistema | Descargar Pizarra 1.0.0 | Peso |
+|---|---|--:|
+| **Windows** 10 o posterior | [`pizarra-1.0.0-windows-x64-setup.exe`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-windows-x64-setup.exe) | 7,2 MB |
+| **macOS** 13 o posterior, Apple Silicon | [`pizarra-1.0.0-macos-arm64.dmg`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-macos-arm64.dmg) | 6,8 MB |
+| **macOS** 13 o posterior, Intel | [`pizarra-1.0.0-macos-x86_64.dmg`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-macos-x86_64.dmg) | 7,3 MB |
+| **Linux** x86-64, X11 o XWayland | [`pizarra-1.0.0-linux-x86_64.tar.gz`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-linux-x86_64.tar.gz) | 13,8 MB |
+
+[Cómo se instala](#instalar) · [Novedades](CHANGELOG.md) · [Todas las versiones](https://github.com/freddxvill/pizarra/releases)
+
+</div>
 
 ## Por qué Pizarra
 
@@ -148,18 +161,15 @@ función de transferencia en s: `y(t) = escalon(1/(s^2 + 0.5s + 1))`. Los ejes s
 - **Ordenar** en vertical, en horizontal o por pizarras, todo o solo lo seleccionado.
 - **Compartir** como imagen PNG, por el portapapeles o como copia editable. Nunca pisa un archivo.
 
-## Descargar
+## Instalar
 
-Los instaladores están en la [**última versión**](https://github.com/freddxvill/pizarra/releases/latest), y las
-novedades, en [CHANGELOG.md](CHANGELOG.md). Se instala solo para tu usuario, sin permisos de administrador, y
-deja puesta la orden `pizarra`.
+Descarga el archivo de tu sistema de la tabla de arriba o de la
+[última versión](https://github.com/freddxvill/pizarra/releases/latest). Se instala solo para tu usuario, sin
+permisos de administrador.
 
-| Sistema | Archivo | Cómo |
-|---|---|---|
-| **Windows** 10 o posterior | `…-windows-x64-setup.exe` | Ejecutar el instalador |
-| **macOS** 13 o posterior, Apple Silicon | `…-macos-arm64.dmg` | Llevar Pizarra a Aplicaciones |
-| **macOS** 13 o posterior, Intel | `…-macos-x86_64.dmg` | Llevar Pizarra a Aplicaciones |
-| **Linux** x86-64, X11 o XWayland | `…-linux-x86_64.tar.gz` | Descomprimir y `./instala.sh` |
+- **Windows**: ejecuta el instalador. Deja puesta la orden `pizarra` y conecta los agentes.
+- **macOS**: abre el `.dmg` y lleva Pizarra a Aplicaciones.
+- **Linux**: descomprime el archivo y ejecuta `./instala.sh`. También pone la orden y conecta los agentes.
 
 > [!NOTE]
 > Los programas aún no llevan la firma de pago de Microsoft y Apple, y el sistema avisa la primera vez.
