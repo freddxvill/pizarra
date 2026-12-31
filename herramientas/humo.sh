@@ -55,6 +55,13 @@ for f in ventana clase; do
     n=$(wc -c < "$S/humo-$f.png")
     mira "la imagen de la $f no está vacía ($n bytes)" si "$([ "$n" -gt 20000 ] && echo si || echo no)"
 done
+# La pantalla de verdad, para mirarla: lo anterior no pasa por la tarjeta gráfica.
+if [ "${GITHUB_ACTIONS:-}" ]; then
+    case $(uname -s) in
+    Darwin) screencapture -x "$S/pantalla.png" ;;
+    MINGW* | MSYS*) powershell -NoProfile -ExecutionPolicy Bypass -File herramientas/pantalla.ps1 "$(nativa "$S")/pantalla.png" ;;
+    esac || echo "        no se pudo capturar la pantalla"
+fi
 # En Linux se cierra la ventana; en los demás se va con el equipo de GitHub.
 for p in $(pgrep -x pizarra 2> /dev/null); do
     tr '\0' '\n' 2> /dev/null < "/proc/$p/environ" | grep -qxF "PIZARRA_CANAL=$PIZARRA_CANAL" && kill "$p"

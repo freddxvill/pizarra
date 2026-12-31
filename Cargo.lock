@@ -840,7 +840,7 @@ dependencies = [
 
 [[package]]
 name = "consola"
-version = "0.1.0"
+version = "1.0.0"
 
 [[package]]
 name = "console_error_panic_hook"
@@ -3175,7 +3175,7 @@ dependencies = [
 
 [[package]]
 name = "nucleo"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "ratex-layout",
  "ratex-parser",
@@ -3829,7 +3829,7 @@ dependencies = [
 
 [[package]]
 name = "pizarra"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "base64",
  "dirs",

@@ -1,7 +1,8 @@
 #!/bin/sh
 # Empaqueta lo ya compilado. Uso: paquetes/linux.sh carpeta-de-salida
 set -e
-nombre=pizarra-linux-$(uname -m)
+version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+nombre=pizarra-$version-linux-$(uname -m)
 mkdir -p "$1/$nombre"
 cp target/release/pizarra paquetes/instala.sh paquetes/pizarra.desktop paquetes/icono.png "$1/$nombre/"
 strip "$1/$nombre/pizarra"

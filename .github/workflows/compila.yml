@@ -35,6 +35,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: La etiqueta coincide con la versión
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          grep -qxF "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+          paquetes/notas.sh "${GITHUB_REF_NAME#v}" "$GITHUB_REPOSITORY" > /dev/null
+
       - name: Bibliotecas de escritorio
         if: runner.os == 'Linux'
         run: |
@@ -89,7 +95,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $app = "$env:LOCALAPPDATA\Programs\Pizarra"
-          Start-Process -Wait "salida\pizarra-windows-x64.exe" '/VERYSILENT', '/SUPPRESSMSGBOXES', '/TASKS=agentes,orden'
+          Start-Process -Wait (Get-Item salida\*-setup.exe).FullName '/VERYSILENT', '/SUPPRESSMSGBOXES', '/TASKS=agentes,orden'
           if ([Environment]::GetEnvironmentVariable('Path', 'User') -notlike "*$app\bin*") { throw 'la orden no está en el PATH' }
           $guia = & "$app\bin\pizarra.exe" --guia
           if ("$guia" -notlike '*Enseñar con Pizarra*' -and "$guia" -notlike '*Dar una clase*') { throw "la orden no contesta: $guia" }
@@ -104,7 +110,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  # Con una etiqueta «v0.1.0» se publican los cuatro para descargar.
+  # Con una etiqueta «v1.0.0» se publican los cuatro para descargar.
   publica:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: compila
@@ -112,6 +118,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: pizarra-*
@@ -119,4 +126,9 @@ jobs:
           path: salida
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" salida/* --repo "$GITHUB_REPOSITORY" --title "Pizarra $GITHUB_REF_NAME" --generate-notes
+        run: |
+          v=${GITHUB_REF_NAME#v}
+          [ "$(ls salida | wc -l)" = 4 ] || { ls salida; echo "no están los cuatro instaladores"; exit 1; }
+          paquetes/notas.sh "$v" "$GITHUB_REPOSITORY" > notas.md
+          (cd salida && sha256sum * > ../SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" salida/* SHA256SUMS --verify-tag --title "Pizarra $v" --notes-file notas.md

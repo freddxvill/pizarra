@@ -1,5 +1,5 @@
 ﻿; El instalador de Windows: solo para el usuario, sin permisos de administrador.
-; Uso: ISCC /DVersion=0.1.0 /O<carpeta-de-salida> paquetes\windows.iss
+; Uso: ISCC /DVersion=1.0.0 /O<carpeta-de-salida> paquetes\windows.iss
 ; Se guarda en UTF-8 con BOM: sin él, Inno Setup estropea las tildes.
 #ifndef Version
   #define Version "0.0.0"
@@ -16,7 +16,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
-OutputBaseFilename=pizarra-windows-x64
+OutputBaseFilename=pizarra-{#Version}-windows-x64-setup
 SetupIconFile=icono.ico
 UninstallDisplayIcon={app}\Pizarra.exe
 WizardStyle=modern

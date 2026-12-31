@@ -5,7 +5,7 @@ members = ["crates/nucleo", "crates/app", "crates/consola"]
 default-members = ["crates/nucleo"]
 
 [workspace.package]
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 
 # Equipo modesto: dependencias optimizadas y poca información de depuración.

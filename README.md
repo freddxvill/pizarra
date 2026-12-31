@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/sistemas-Linux%20%7C%20Windows%20%7C%20macOS-1971c2" alt="Linux, Windows y macOS">
   <img src="https://img.shields.io/badge/hecha%20con-Rust%20%2B%20GPUI-e8590c?logo=rust" alt="Hecha con Rust y GPUI">
   <img src="https://img.shields.io/badge/agentes-MCP-5f3dc4" alt="Agentes por MCP">
-  <img src="https://img.shields.io/badge/estado-beta-e03131" alt="Beta">
+  <a href="https://github.com/freddxvill/pizarra/releases/latest"><img src="https://img.shields.io/github/v/release/freddxvill/pizarra?label=versi%C3%B3n&color=2f9e44" alt="Última versión"></a>
 </p>
 
 <p align="center">
@@ -149,15 +149,16 @@ función de transferencia en s: `y(t) = escalon(1/(s^2 + 0.5s + 1))`. Los ejes s
 
 ## Descargar
 
-Los instaladores están en [**Releases**](https://github.com/freddxvill/pizarra/releases/latest). Se instala
-solo para tu usuario, sin permisos de administrador, y deja puesta la orden `pizarra`.
+Los instaladores están en la [**última versión**](https://github.com/freddxvill/pizarra/releases/latest), y las
+novedades, en [CHANGELOG.md](CHANGELOG.md). Se instala solo para tu usuario, sin permisos de administrador, y
+deja puesta la orden `pizarra`.
 
 | Sistema | Archivo | Cómo |
 |---|---|---|
-| **Windows** 10 o posterior | `pizarra-windows-x64.exe` | Ejecutar el instalador |
-| **macOS** 13 o posterior, Apple Silicon | `pizarra-macos-arm64.dmg` | Llevar Pizarra a Aplicaciones |
-| **macOS** 13 o posterior, Intel | `pizarra-macos-x86_64.dmg` | Llevar Pizarra a Aplicaciones |
-| **Linux** x86-64, X11 o XWayland | `pizarra-linux-x86_64.tar.gz` | Descomprimir y `./instala.sh` |
+| **Windows** 10 o posterior | `…-windows-x64-setup.exe` | Ejecutar el instalador |
+| **macOS** 13 o posterior, Apple Silicon | `…-macos-arm64.dmg` | Llevar Pizarra a Aplicaciones |
+| **macOS** 13 o posterior, Intel | `…-macos-x86_64.dmg` | Llevar Pizarra a Aplicaciones |
+| **Linux** x86-64, X11 o XWayland | `…-linux-x86_64.tar.gz` | Descomprimir y `./instala.sh` |
 
 > [!NOTE]
 > Los programas aún no llevan la firma de pago de Microsoft y Apple, y el sistema avisa la primera vez.

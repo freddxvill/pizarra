@@ -52,10 +52,11 @@ herramientas/pruebas.sh target/release/pizarra /tmp/pizarra-capturas
 
 ## Publicar una versión
 
-Se sube la versión en `Cargo.toml` y se pone una etiqueta. GitHub publica los cuatro instaladores en
-Releases:
+Se cambia la versión en `Cargo.toml`, se cuentan las novedades en [CHANGELOG.md](CHANGELOG.md) y, con todo en
+`main`, se pone una etiqueta. GitHub compila los tres sistemas y, si todo sale bien, publica los instaladores
+en Releases:
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
+git tag -a v1.0.0 -m "Pizarra 1.0.0"
+git push origin v1.0.0
 ```
