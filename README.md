@@ -7,7 +7,8 @@
 <p align="center">
   <b>Una pizarra digital para aprender, hecha para personas y agentes de IA.</b><br>
   Ecuaciones, gráficas, dibujos de física y circuitos, y clases que un agente escribe<br>
-  delante de ti, paso a paso. Nativa, ligera y sin conexión, con Rust + GPUI.
+  delante de ti, paso a paso. Nativa, ligera y sin conexión, con Rust + GPUI.<br>
+  <b>Simplemente pesa ~6.8 MB.</b>
 </p>
 
 <p align="center">
@@ -35,10 +36,10 @@
 
 | Sistema | Descargar Pizarra 1.0.0 | Peso |
 |---|---|--:|
-| **Windows** 10 o posterior | [`pizarra-1.0.0-windows-x64-setup.exe`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-windows-x64-setup.exe) | 6,87 MB |
-| **macOS** 13 o posterior, Apple Silicon | [`pizarra-1.0.0-macos-arm64.dmg`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-macos-arm64.dmg) | 6,47 MB |
-| **macOS** 13 o posterior, Intel | [`pizarra-1.0.0-macos-x86_64.dmg`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-macos-x86_64.dmg) | 6,95 MB |
-| **Linux** x86-64, X11 o XWayland | [`pizarra-1.0.0-linux-x86_64.tar.gz`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-linux-x86_64.tar.gz) | 13,1 MB |
+| **Windows** 10 o posterior | [`pizarra-1.0.0-windows-x64-setup.exe`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-windows-x64-setup.exe) | 6.87 MB |
+| **macOS** 13 o posterior, Apple Silicon | [`pizarra-1.0.0-macos-arm64.dmg`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-macos-arm64.dmg) | 6.47 MB |
+| **macOS** 13 o posterior, Intel | [`pizarra-1.0.0-macos-x86_64.dmg`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-macos-x86_64.dmg) | 6.95 MB |
+| **Linux** x86-64, X11 o XWayland | [`pizarra-1.0.0-linux-x86_64.tar.gz`](https://github.com/freddxvill/pizarra/releases/download/v1.0.0/pizarra-1.0.0-linux-x86_64.tar.gz) | 13.1 MB |
 
 [Cómo se instala](#instalar) · [Novedades](CHANGELOG.md) · [Todas las versiones](https://github.com/freddxvill/pizarra/releases)
 
