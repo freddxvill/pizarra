@@ -33,7 +33,7 @@ mod portapapeles;
 mod prueba;
 mod tema;
 
-use gpui::{Bounds, TitlebarOptions, WindowBounds, WindowOptions, point, prelude::*, px, size};
+use gpui::{Bounds, Pixels, TitlebarOptions, WindowBounds, WindowOptions, point, prelude::*, px, size};
 use pizarra::Pizarra;
 
 #[derive(Clone, Copy, PartialEq)]
@@ -72,8 +72,10 @@ fn main() {
     let titulo = std::env::var("PIZARRA_TITULO").unwrap_or_else(|_| "Pizarra".into());
     gpui_platform::application().run(move |cx| {
         pinta::carga_fuentes(cx);
+        // En Linux, el gestor de ventanas ya ajusta la que no cabe.
+        let pantalla = if cfg!(target_os = "linux") { None } else { cx.primary_display().map(|p| p.visible_bounds()) };
         let opciones = WindowOptions {
-            window_bounds: Some(WindowBounds::Windowed(Bounds { origin: point(px(40.0), px(20.0)), size: size(px(1200.0), px(690.0)) })),
+            window_bounds: Some(al_abrir(pantalla)),
             titlebar: Some(TitlebarOptions { title: Some(titulo.into()), ..Default::default() }),
             ..Default::default()
         };
@@ -103,6 +105,21 @@ fn main() {
     });
 }
 
+/// La ventana con su tamaño normal o, si no cabe en lo que deja libre la barra
+/// de tareas, maximizada: si no, los menús de la derecha quedarían fuera.
+fn al_abrir(pantalla: Option<Bounds<Pixels>>) -> WindowBounds {
+    const TITULO: Pixels = px(32.0);
+    let mut b = Bounds { origin: point(px(40.0), px(20.0)), size: size(px(1200.0), px(690.0)) };
+    let Some(p) = pantalla else { return WindowBounds::Windowed(b) };
+    b.origin += p.origin;
+    if b.right() <= p.right() && b.bottom() + TITULO <= p.bottom() {
+        return WindowBounds::Windowed(b);
+    }
+    // El tamaño al que vuelve si se deja de maximizar.
+    b.size = b.size.min(&size(p.size.width - px(80.0), p.size.height - px(40.0) - TITULO));
+    WindowBounds::Maximized(b)
+}
+
 /// Hace de mensajero del agente. Devuelve 1 si algo no salió bien.
 fn manda(texto: Option<std::ffi::OsString>) -> i32 {
     let texto = texto.unwrap_or_else(|| "-".into()).to_string_lossy().into_owned();
@@ -115,6 +132,23 @@ fn manda(texto: Option<std::ffi::OsString>) -> i32 {
         Err(e) => {
             eprintln!("{e}");
             1
+        }
+    }
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn la_ventana_cabe_en_la_pantalla() {
+        // Lo que dejan libre: 1080p, 1080p al 150 %, 768p al 125 % y la de GitHub.
+        for (x, y, an, al, entera) in [(0.0, 0.0, 1920.0, 1040.0, true), (0.0, 25.0, 1440.0, 830.0, true), (0.0, 0.0, 1280.0, 680.0, false), (0.0, 0.0, 1093.0, 574.0, false), (60.0, 0.0, 964.0, 768.0, false)] {
+            let p = Bounds { origin: point(px(x), px(y)), size: size(px(an), px(al)) };
+            let v = al_abrir(Some(p));
+            assert_eq!(matches!(v, WindowBounds::Windowed(_)), entera, "{an} × {al}");
+            let b = v.get_bounds();
+            assert!(b.left() >= p.left() && b.top() >= p.top() && b.right() <= p.right() && b.bottom() <= p.bottom(), "{an} × {al}: {b:?}");
         }
     }
 }
